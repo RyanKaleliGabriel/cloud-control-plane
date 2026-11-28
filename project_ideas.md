@@ -354,7 +354,7 @@ Delete evrything apart from the load balancer security group
 
 ## S3 security
 
-44. Create a bucket, enable versioning and server side encryption should be set to the default sse-s3. Upload an image to the bucket and view its properties to see the encryption enebaled. Change the encryption method to sse-kms. Check the versions of the objects in the bucket to see two versions of your image.
+44. Create a bucket, enable versioning and server side encryption should be set to the default sse-s3. Upload an image to the bucket and view its properties to see the encryption enabled. Change the encryption method to sse-kms. Check the versions of the objects in the bucket to see two versions of your image.
 
 45. Test cors in your first markdown. Create upload the index.html in your first bucket that had static website enabled and make sure in the cors section (javascript) include on to fetch extra-page.html not the an aws domain name. Upload the extra-page.html. And access the page to see the extra page. Delete the extra-page.html. Create another origin bucket in another region, lets say canada and enable static webiste to it, set the main file to index.html, remove all blocks when creating the bucket and add a policy that allows public access. Upload the extra-page.html there and go back to vscode and change the index.html to fetch the extra-page.html from the new bucket by including the bucket domain name and /extra-page.html. Upload the index.html in your first bucket again and try accessing the page. Observer the cosole tab and see the cors error. Edit the permissions in the new bucket where the extra page is and include the cors config in vscode, make sure the allowed origins does not end with a slash. And add the url of the first bucket to the allowed origins. Save and hard reload the page to see the extra page appear
 
@@ -366,31 +366,38 @@ Delete evrything apart from the load balancer security group
 
 ## Storage extras 
 
-47. Create another bucket that will be collecting logs for your first s3 bucket. In the permissions of the first bucket enable logging and link to the new bucket and check if the bucket policy is changed to allow logging
+47. Create another bucket that will be collecting logs for your first s3 bucket. In the properties tab of the first bucket enable server access logging and link to the new bucket and check if the bucket policy is changed to allow logging. Then upload or delete a file in the s3 static site bucket and wait for like 2 hours to see the logs appear
 
-48. Create a pre signed url from an object in a bucket that is private like th event notification one. Copy it somewhere and open with another device. Set the presigned url to expire after 5 minutes
+48. Create a pre signed url from an object in a bucket that is private like the static site one. Copy it somewhere and open with another device. Set the presigned url to expire after 5 minutes. Try accessing the object again after 10 minutes using the pre signed url. An AWS S3 presigned URL grants temporary, secure access to a specific S3 object so users can download or upload files without needing AWS credentials or making the bucket public
 
+Delete both buckets
 # Friday
 
 ## SQS
 
-49. Create a sqs queue with default settings and 30 second message resend if the message is not deleted. Try sending a message from the queue tab and poll for messages to see if a message has been receiived. Wait for 30 seconds and see the message count, it should be 2 for the same message. Delete the message.
+49. Create a Standard SQS queue with the default settings, which already include a 30-second visibility timeout (the time a received message stays hidden before becoming available again if it isn't deleted). Open the queue, choose Send and receive messages, enter a message body such as "Test message," and choose Send message. Under Receive messages, choose Poll for messages and note that the message appears with a Receive count of 1, but do not delete it. Wait at least 30 seconds for the visibility timeout to expire, then poll again and confirm that the same message (same Message ID) reappears with a Receive count of 2, showing it was redelivered because it was never deleted. Finally, select the message and choose Delete to remove it from the queue.
 
-50. Create a fifo queue and the name should end with '.fifo'. Send 4 different messages with the same groupd id but different messages and deduplication ids. Research what is deduplication in sqs
+50. Create a FIFO queue in Amazon SQS, making sure the name ends with .fifo. Send four messages with different bodies, the same Message group ID, and different Message deduplication IDs. Deduplication prevents the same message from being processed twice: when a FIFO queue receives a message whose deduplication ID matches one it already accepted within the last 5 minutes, it accepts the send request but silently discards the duplicate and does not deliver it. This protects against producer retries (for example, after a network timeout) creating duplicates. Because you used four different deduplication IDs, all four messages are treated as unique and will be delivered, in order, within their shared message group. Send a fifth message with the same deduplication ID as the fourth message. Poll for messages. It will not be received
+
+Delete both queues
 
 ## SNS
 
-51. Create a sns topic, standard one. With default settings. Create a subscription to send messages to your email. Confirm the subscription from your gmail. Send a messages to the email to confirm and it is working. Delete the subscription and topic
+51. Create a Standard topic in Amazon SNS with the default settings. Open the topic and choose Create subscription, set the Protocol to Email, enter your Gmail address as the Endpoint, and create the subscription. Check your Gmail inbox (and spam folder) for the AWS confirmation email and click Confirm subscription, then refresh the console until the subscription status shows Confirmed. Next, choose Publish message on the topic page, enter a subject and message body, and publish it, then verify that the message arrives in your Gmail inbox. Finally, clean up by deleting the subscription first and then deleting the topic.
 
 # ECS
 
-52. Create an ecs cluster with both fargate and self managed instances option. Set the desired ASG to 0 desired and 5 Maximum and leave the default options. After the cluster has been created go to the autoscaling group tab and changed the desired instances to 1 and save. Check if an ec2 instance has been launched (it should be) and go back to the cluster and check the containers status. The ec2 instance should be launched from there.
+52. Create an Amazon ECS cluster and, under Infrastructure, select both AWS Fargate (serverless) and Amazon EC2 instances. For the EC2 option, create a new Auto Scaling group with Desired capacity 0 and Maximum capacity 5, leaving everything else at the defaults. Once the cluster is created, open its Infrastructure tab, follow the Auto Scaling group link, choose Edit, set Desired capacity to 1, and save. Confirm in the Instance management tab that an EC2 instance launched, then return to the cluster's Infrastructure tab and verify the instance appears under Container instances (it may take a minute or two to register).
 
 53. Check the video for creating an ecs service in the aws not free tutorials and write the steps down and implement it
 
+Delete the cluster
+
 ## Lambda
 
-54. Create a demo function with python hello-world template and run it in lambda. Check the metrics in the monitoring tab
+54. In the Lambda console, choose Create function, select Use a blueprint, pick Hello world (Python), name it "demo-function," and create it with the default settings. On the Test tab, create a test event with the default JSON and choose Test to confirm it runs successfully. Run it a few more times, then open the Monitor tab to check metrics such as Invocations, Duration, and Error count (they may take a minute or two to appear).
+
+Delete the function
 
 ## Dynamo DB 
 
