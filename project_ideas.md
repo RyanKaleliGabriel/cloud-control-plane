@@ -2,6 +2,37 @@
 
 ## PART ONE Getting started, IAM, EC2 INTRO, EC2 SAA LEVEL
 
+## Week 1 Mon
+1-9
+## Week 1 Tue
+10-18
+## Week 1 Wed
+19-27
+## Week1 Thur
+28-36
+## Week 1 Fri
+37-45
+## Week 1 SAT
+46-54
+## Week 2 Sun
+55-63
+## Week 2 Mon
+64-72
+## Week 2 Tue
+73-81
+## Week 2 Wed
+82-90
+## Week 2 Thru
+91-99
+## Week 2 Fri
+100-108
+## Week 2 Sat
+109-117
+## Week 2 Sun
+118-126
+127-128
+
+
 # Monday
 
 ## 01 IAM
